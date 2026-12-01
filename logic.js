@@ -92,7 +92,13 @@ function PostHubLogin(){
         })
         .then(response => {
             console.log(response.data);
-        })
+           localStorage.setItem("token",response.data.token);
+           localStorage.setItem("user",JSON.stringify(response.data.user));
+              const modalElement = document.getElementById("login_Modal");
+              const modal = bootstrap.Modal.getInstance(modalElement);
+ 
+              modal.hide();
+            })
         .catch(error => {
             console.log(error);
         });
