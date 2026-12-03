@@ -1,6 +1,7 @@
 
 const baseUrl = "https://tarmeezacademy.com/api/v1";
 
+
 function getPosts() {
     axios.get(`${baseUrl}/posts`)
         .then(response => {
@@ -35,14 +36,15 @@ function getPosts() {
 
                         <div class="card-body d-flex flex-column gap-1">
 
-                            ${post.image ? `
-                              <img
-                            src="${typeof post.image === "string" ? post.image : "https://i.pinimg.com/736x/a8/17/34/a8173490d832000f6549f5df8162973f.jpg"}"
-                            class="w-100 border mx-auto border-2 object-fit-cover"
-                            style="height: 250px;"
-                            alt="Post image"
-                              />
-                            ` : ""}
+                           ${post.image ? `
+                                            <img
+                                                src="${typeof post.image === "string" ? post.image : "https://i.pinimg.com/736x/a8/17/34/a8173490d832000f6549f5df8162973f.jpg"}"
+                                                onerror="this.onerror=null; this.src='https://i.pinimg.com/736x/a8/17/34/a8173490d832000f6549f5df8162973f.jpg';"
+                                                class="w-100 border mx-auto border-2 object-fit-cover"
+                                                style="height: 250px;"
+                                                alt="Post image"
+                                            />
+                                        ` : ""}
 
                             <div>
                                 <h5 class="card-title">
@@ -82,6 +84,14 @@ function getPosts() {
 
 getPosts();
 
+function successfulLogin(){
+     const alertMessage = document.getElementById("successAlert");
+                alertMessage.classList.remove("d-none");
+                setTimeout(() => {
+                    alertMessage.classList.add("d-none");
+                }, 3000);
+}
+
 function PostHubLogin(){
     let user = document.getElementById("user_input").value;
     let password = document.getElementById("password_input").value;
@@ -98,6 +108,9 @@ function PostHubLogin(){
               const modal = bootstrap.Modal.getInstance(modalElement);
  
               modal.hide();
+              showLogoutButton();
+             successfulLogin();
+             
             })
         .catch(error => {
             console.log(error);
@@ -105,3 +118,67 @@ function PostHubLogin(){
 
    
 }
+
+function confirmLogout() {
+
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+
+    location.reload();
+}
+
+function showLogoutButton() {
+    const token = localStorage.getItem("token");
+   const user = localStorage.getItem("user");
+
+    if(token && user){
+    document.getElementById("account_login").innerHTML = `
+        <button type="button" class="btn btn-danger"
+            data-bs-toggle="modal"
+            data-bs-target="#staticBackdrop">
+            Logout
+        </button>
+
+        <div class="modal fade" id="staticBackdrop"
+            tabindex="-1"
+            aria-hidden="true">
+
+            <div class="modal-dialog">
+                <div class="modal-content">
+
+                    <div class="modal-header">
+                        <h5 class="modal-title">Confirm Logout</h5>
+                        <button type="button" class="btn-close"
+                            data-bs-dismiss="modal">
+                        </button>
+                    </div>
+
+                    <div class="modal-body">
+                        Are you sure you want to log out?
+                    
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">
+                            Cancel
+                        </button>
+
+                        <button type="button" class="btn btn-danger"
+                            onclick="confirmLogout()">
+                            Yes, Log Out
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    `;
+
+    }
+
+}
+
+showLogoutButton();
+
+
