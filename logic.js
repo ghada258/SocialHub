@@ -140,8 +140,6 @@ function PostHubRegister() {
     });
 }
 
-
-
 function PostHubLogin(){
     let user = document.getElementById("user_input").value;
     let password = document.getElementById("password_input").value;
@@ -156,9 +154,10 @@ function PostHubLogin(){
            localStorage.setItem("user",JSON.stringify(response.data.user));
               const modalElement = document.getElementById("login_Modal");
               const modal = bootstrap.Modal.getInstance(modalElement);
- 
+
               modal.hide();
               showLogoutButton();
+              showPostCreation();
              showAlert("You have logged in successfully!", "success");
              
             })
@@ -230,28 +229,96 @@ function showLogoutButton() {
 
 }
 
+
+
 const postImageInput = document.getElementById("postImageInput");
-const addPhotoBtn = document.getElementById("addPhotoBtn");
-const photoBtnText = document.getElementById("photoBtnText");
 
-postImageInput.addEventListener("change", function () {
+function createPost() {
+    const pTitle = document.getElementById("pTitle").value;
+    const pBody = document.getElementById("pBody").value;
 
-    if (this.files.length > 0) {
+    const formData = new FormData();
 
+    formData.append("title", pTitle);
+    formData.append("body", pBody);
+
+    if (!pBody.trim()) {
+    showAlert("The post body is required!", "danger");
+    return;
+     }
+
+    if (postImageInput.files.length > 0) {
+        formData.append("image", postImageInput.files[0]);
+    }
+
+    const token = localStorage.getItem("token");
+
+    axios.post(`${baseUrl}/posts`, formData, {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/json"
+        }
+    })
+    .then(response => {
+        console.log(response.data);
+        showAlert("Your post has been created successfully!", "success");
+        resetPostForm();
+        getPosts();
+    })
+    .catch(error => {
+        console.log(error);
+
+        showAlert(
+            error.response?.data?.message || error.response?.data?.errors?.body?.[0] || error.message,
+            "danger"
+        );
+    });
+}
+
+
+// Change Photo Button Style
+function changePhotoButton() {
+    const addPhotoBtn = document.getElementById("addPhotoBtn");
+    const photoBtnText = document.getElementById("photoBtnText");
+
+    if (postImageInput.files.length > 0) {
         addPhotoBtn.classList.remove("btn-outline-secondary");
         addPhotoBtn.classList.add("btn-success");
 
         photoBtnText.textContent = "Photo Added ✓";
-
     } else {
-
         addPhotoBtn.classList.remove("btn-success");
         addPhotoBtn.classList.add("btn-outline-secondary");
 
         photoBtnText.textContent = "Add Photo";
     }
-});
+}
 
+// Reset Post Form
+function resetPostForm() {
+    document.getElementById("pTitle").value = "";
+    document.getElementById("pBody").value = "";
+
+    postImageInput.value = "";
+
+    changePhotoButton();
+}
+
+postImageInput.addEventListener("change", changePhotoButton);
+
+
+function showPostCreation() {
+    const token = localStorage.getItem("token");
+    const user = JSON.parse(localStorage.getItem("user"));
+    const postCreation = document.getElementById("postCreation");
+    if (token && user) {
+        postCreation.classList.remove("d-none");
+    } else {
+        postCreation.classList.add("d-none");
+    }
+}
+
+showPostCreation();
 showLogoutButton();
 
 

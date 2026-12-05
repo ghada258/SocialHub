@@ -217,29 +217,15 @@
       </div>
 
       <!-- add new post -->
-
-      <div class="container ">
+      <div class="container d-none"  id="postCreation">
         <div class="card text-center">
-         <div class="card-header text-start fw-semibold d-flex align-items-center gap-2">
-          <img
-              src="${user.profile_image || ''}"
-               onerror="this.onerror=null; this.src='https://i.pinimg.com/1200x/87/cb/51/87cb5105534eb59bda373a9bee12b26a.jpg'"
-              class="rounded-circle"
-              width="35"
-              height="35"
-              style="object-fit: cover;"
-              alt="Profile image"
-          />
-          <span>Create Post</span>
-      </div>
           <div class="card-body d-flex flex-column ">
             <div class="input-group mb-1">
-            <input type="text" class="form-control" placeholder="Add a title for your post..." aria-label="Username" aria-describedby="basic-addon1">                
+            <input type="text" id="pTitle" class="form-control" placeholder="Add a title for your post..." aria-label="Username" aria-describedby="basic-addon1">                
           </div>
            <div class="input-group">
-             <textarea class="form-control" placeholder="What's on your mind? Write your post here..." aria-label="With textarea"></textarea>
+             <textarea  id="pBody" class="form-control" placeholder="What's on your mind? Write your post here..." aria-label="With textarea"></textarea>
             </div>
-            
           </div>
           <div class="card-footer text-body-secondary d-flex justify-content-between">
           <label  id="addPhotoBtn" for="postImageInput" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
@@ -251,7 +237,7 @@
           </label>
           <input type="file" id="postImageInput" class="d-none" accept="image/*" />
 
-           <button type="button" class="btn btn-primary">post</button>
+           <button type="button" class="btn btn-primary" onclick="createPost()">post</button>
           </div>
         </div>
       </div>
