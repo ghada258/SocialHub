@@ -1,5 +1,6 @@
 
 const baseUrl = "https://tarmeezacademy.com/api/v1";
+const user = JSON.parse(localStorage.getItem("user"));
 
 
 function getPosts() {
@@ -84,13 +85,62 @@ function getPosts() {
 
 getPosts();
 
-function successfulLogin(){
-     const alertMessage = document.getElementById("successAlert");
-                alertMessage.classList.remove("d-none");
-                setTimeout(() => {
-                    alertMessage.classList.add("d-none");
-                }, 3000);
+
+function showAlert(message , type){
+    const alert = document.getElementById("Alert");
+    const alertText = document.getElementById("alertText");
+     alertText.textContent = message;
+    alert.classList.remove(
+        "d-none",
+        "alert-success",
+        "alert-danger"
+    );
+    alert.classList.add(`alert-${type}`);
 }
+
+
+function PostHubRegister() {
+    let name = document.getElementById("RName_input").value;
+    let user = document.getElementById("Ruser_input").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("Rpassword_input").value;
+    let imageFile = document.getElementById("imageProfile").files[0];
+
+    const formData = new FormData();
+
+    formData.append("name", name);
+    formData.append("username", user);
+    formData.append("email", email);
+    formData.append("password", password);
+      if (imageFile) {
+        formData.append("image", imageFile);
+    }
+
+    axios.post(`${baseUrl}/register`, formData, {
+        headers: {
+            "Accept": "application/json"
+        }
+    })
+    .then(response => {
+        console.log(response.data);
+
+        const modalElement = document.getElementById("register_Modal");
+        const modal = bootstrap.Modal.getInstance(modalElement);
+
+        modal.hide();
+
+        showAlert("Your account has been created successfully!", "success");
+    })
+    .catch(error => {
+        console.log(error);
+
+        const message = error.response?.data?.message || error.message;
+
+        showAlert(message, "danger");
+    });
+}
+
+
 
 function PostHubLogin(){
     let user = document.getElementById("user_input").value;
@@ -109,11 +159,12 @@ function PostHubLogin(){
  
               modal.hide();
               showLogoutButton();
-             successfulLogin();
+             showAlert("You have logged in successfully!", "success");
              
             })
         .catch(error => {
             console.log(error);
+            showAlert( error.response.data.message, "danger");
         });
 
    
@@ -178,6 +229,28 @@ function showLogoutButton() {
     }
 
 }
+
+const postImageInput = document.getElementById("postImageInput");
+const addPhotoBtn = document.getElementById("addPhotoBtn");
+const photoBtnText = document.getElementById("photoBtnText");
+
+postImageInput.addEventListener("change", function () {
+
+    if (this.files.length > 0) {
+
+        addPhotoBtn.classList.remove("btn-outline-secondary");
+        addPhotoBtn.classList.add("btn-success");
+
+        photoBtnText.textContent = "Photo Added ✓";
+
+    } else {
+
+        addPhotoBtn.classList.remove("btn-success");
+        addPhotoBtn.classList.add("btn-outline-secondary");
+
+        photoBtnText.textContent = "Add Photo";
+    }
+});
 
 showLogoutButton();
 
