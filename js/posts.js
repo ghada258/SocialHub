@@ -1,9 +1,20 @@
+let currentPage = 1;
+let lastPage = 1;
+let isLoading = false;
+
 // show posts
 function getPosts() {
-    axios.get(`${baseUrl}/posts`)
+
+      if (isLoading || currentPage > lastPage) return;
+      
+        isLoading = true;
+
+    axios.get(`${baseUrl}/posts?page=${currentPage}`)
         .then(response => {
 
             const posts = response.data.data;
+            currentPage = response.data.meta.current_page + 1;
+            lastPage = response.data.meta.last_page;
 
             let content = "";
 
@@ -69,17 +80,32 @@ function getPosts() {
                 `;
             });
 
-            document.getElementById("posts").innerHTML = content;
+              document.getElementById("posts").insertAdjacentHTML("beforeend", content);
+
 
             console.log(posts);
 
         })
         .catch(error => {
             console.error("Error fetching data:", error);
+        }).finally(() => {
+            isLoading = false;
         });
 }
 
 getPosts();
+
+window.addEventListener("scroll", () => {
+
+    const scrollPosition = window.scrollY + window.innerHeight;
+
+    const pageHeight = document.documentElement.scrollHeight;
+
+    if (scrollPosition >= pageHeight - 100) {
+        getPosts();
+    }
+
+});
 
 const postImageInput = document.getElementById("postImageInput");
 
