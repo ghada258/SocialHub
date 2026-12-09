@@ -11,7 +11,6 @@ function getPosts() {
 
     axios.get(`${baseUrl}/posts?page=${currentPage}`)
         .then(response => {
-
             const posts = response.data.data;
             currentPage = response.data.meta.current_page + 1;
             lastPage = response.data.meta.last_page;
@@ -19,9 +18,8 @@ function getPosts() {
             let content = "";
 
             posts.map(post => {
-
                 content += `
-                    <div class="card shadow">
+                    <div class="card shadow" style="cursor: pointer;" onclick="goToPostDetails(${post.id})" >
 
                         <div class="card-header d-flex align-items-center gap-2">
                         <img
@@ -181,7 +179,11 @@ function resetPostForm() {
     changePhotoButton();
 }
 
-postImageInput.addEventListener("change", changePhotoButton);
+function goToPostDetails(postId){
+   window.location.href = `postDetails.html?id=${postId}`;
+}
+
+
 
 
 

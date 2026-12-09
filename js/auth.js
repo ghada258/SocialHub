@@ -163,6 +163,7 @@ function showPostCreation() {
     const token = localStorage.getItem("token");
     const user = JSON.parse(localStorage.getItem("user"));
     const postCreation = document.getElementById("postCreation");
+      if (!postCreation) return;
     if (token && user) {
         postCreation.classList.remove("d-none");
     } else {
