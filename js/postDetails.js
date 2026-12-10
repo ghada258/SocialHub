@@ -38,7 +38,7 @@ function getPostDetails() {
                 });
 
             let content = `
-                    <div class="card shadow" style="cursor: pointer;" onclick="goToPostDetails(${post.id})" >
+                    <div class="card shadow" style="cursor: pointer;"  >
 
                         <div class="card-header d-flex align-items-center gap-2">
                         <img
@@ -65,8 +65,8 @@ function getPostDetails() {
                             <img
                                 src="${post.image}"
                                 onerror="this.remove()"
-                                class="w-100 border mx-auto border-2 object-fit-cover"
-                                style="height: 250px;"
+                                 class="w-100 d-block border border-2"
+                                 style="height: 450px; object-fit: cover;"
                                 alt="Post image"
                             />
                         ` : ""}
@@ -92,13 +92,12 @@ function getPostDetails() {
                             </div>
                             
                         </div>
-                         <div class="card-footer bg-white">
-                            <h6 class="mb-3">Comments</h6>
+                         <div  class="card-footer bg-white">
 
                             ${commentsContent}
 
-                            <div class="my-4">
-                            <div class="input-group">
+                            <div class="my-4" id="commentDiv">
+                            <div class="input-group" >
                                 <input
                                     type="text"
                                     id="commentInput"
@@ -121,8 +120,13 @@ function getPostDetails() {
                     
                 `;
 
-               
               document.getElementById("postDetails").insertAdjacentHTML("beforeend", content);
+
+                if (!user) {
+                    document.getElementById("commentDiv").style.display = "none";
+                } else {
+                    document.getElementById("commentDiv").style.display = "block";
+                }
         })
         .catch(error => {
             console.error("Error fetching data:", error);
@@ -130,3 +134,36 @@ function getPostDetails() {
 }
 
 getPostDetails()
+
+
+
+function addComment(postId){
+    const commentInput = document.getElementById("commentInput");
+    const commentBody = commentInput.value.trim();
+
+     if (commentBody === "") {
+         showAlert( "Please write a comment first", "danger");
+        return;
+    }
+  
+    let url = `${baseUrl}/posts/${postId}/comments`
+     axios.post(url,{
+         body: commentBody
+    },
+    {
+        headers: {
+            "Authorization": `Bearer ${localStorage.getItem("token")}`
+        }
+    }
+    ).then(response =>{
+          console.log("Comment added successfully", response.data);
+          commentInput.value = "";
+          document.getElementById("postDetails").innerHTML = "";
+          showAlert("You have added comment successfully!", "success");
+          getPostDetails();
+    }
+
+    ).catch(error => {
+           showAlert( error.response.data.message, "danger");
+    })
+}

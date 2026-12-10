@@ -47,7 +47,7 @@ function getPosts() {
                                 src="${post.image}"
                                 onerror="this.remove()"
                                 class="w-100 border mx-auto border-2 object-fit-cover"
-                                style="height: 250px;"
+                                style="height: 300px;"
                                 alt="Post image"
                             />
                         ` : ""}
@@ -105,7 +105,6 @@ window.addEventListener("scroll", () => {
 
 });
 
-const postImageInput = document.getElementById("postImageInput");
 
 // create post
 function createPost() {
@@ -135,10 +134,16 @@ function createPost() {
         }
     })
     .then(response => {
-        console.log(response.data);
         showAlert("Your post has been created successfully!", "success");
-        resetPostForm();
-        getPosts();
+    resetPostForm();
+
+    currentPage = 1;
+    lastPage = 1;
+    isLoading = false;
+
+    document.getElementById("posts").innerHTML = "";
+
+    getPosts();
     })
     .catch(error => {
         console.log(error);
@@ -149,7 +154,9 @@ function createPost() {
         );
     });
 }
+const postImageInput = document.getElementById("postImageInput");
 
+postImageInput.addEventListener("change", changePhotoButton);
 
 // Change Photo Button Style
 function changePhotoButton() {
