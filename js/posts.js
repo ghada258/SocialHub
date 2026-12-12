@@ -1,6 +1,7 @@
 let currentPage = 1;
 let lastPage = 1;
 let isLoading = false;
+let deletedPostId = null;
 
 // show posts
 function getPosts() {
@@ -49,7 +50,7 @@ function getPosts() {
                                         </svg>
                                     </button>
 
-                                    <button type="button" onclick="deletePost(${post.id})" class="btn btn-outline-danger">
+                                    <button type="button" onclick="event.stopPropagation(); deletePost(${post.id})" class="btn btn-outline-danger">
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash-fill" viewBox="0 0 16 16">
                                         <path d="M2.5 1a1 1 0 0 0-1 1v1a1 1 0 0 0 1 1H3v9a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V4h.5a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H10a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zm3 4a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 .5-.5M8 5a.5.5 0 0 1 .5.5v7a.5.5 0 0 1-1 0v-7A.5.5 0 0 1 8 5m3 .5v7a.5.5 0 0 1-1 0v-7a.5.5 0 0 1 1 0"/>
                                         </svg>
@@ -309,8 +310,54 @@ function updatePost() {
 }
 
 
-function deletePost(postId){
+function deletePost(postId) {
 
+    deletedPostId = postId;
+
+    const deleteModal = new bootstrap.Modal(
+        document.getElementById("deletePostModal")
+    );
+
+    deleteModal.show();
+}
+
+function confirmDelete() {
+
+    axios.delete(`${baseUrl}/posts/${deletedPostId}`, {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/json"
+        }
+    })
+    .then(response => {
+
+        showAlert("Post deleted successfully!", "success");
+
+        // Close Modal
+        const modalElement = document.getElementById("deletePostModal");
+        bootstrap.Modal.getInstance(modalElement).hide();
+
+        // Remove deleted post
+        deletedPostId = null;
+
+        currentPage = 1;
+        lastPage = 1;
+
+        document.getElementById("posts").innerHTML = "";
+
+        getPosts();
+
+    })
+    .catch(error => {
+
+        console.log(error);
+
+        showAlert(
+            error.response?.data?.message || "Failed to delete post",
+            "danger"
+        );
+
+    });
 }
 
 

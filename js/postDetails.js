@@ -306,3 +306,49 @@ function updatePost() {
     });
 }
 
+function deletePost(postId) {
+
+    deletedPostId = postId;
+
+    const deleteModal = new bootstrap.Modal(
+        document.getElementById("deletePostModal")
+    );
+
+    deleteModal.show();
+}
+
+function confirmDelete() {
+
+    axios.delete(`${baseUrl}/posts/${deletedPostId}`, {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/json"
+        }
+    })
+    .then(response => {
+
+        showAlert("Post deleted successfully!", "success");
+
+        const modalElement = document.getElementById("deletePostModal");
+        bootstrap.Modal.getInstance(modalElement).hide();
+
+        deletedPostId = null;
+
+        // Clear current post
+        document.getElementById("postDetails").innerHTML = "";
+
+        // Return to home page
+        window.location.href = "home.html";
+
+    })
+    .catch(error => {
+
+        console.log(error);
+
+        showAlert(
+            error.response?.data?.message || "Failed to delete post",
+            "danger"
+        );
+
+    });
+}
