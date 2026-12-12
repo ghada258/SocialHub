@@ -62,7 +62,15 @@ function PostHubLogin(){
               showUserData()
               showLogoutButton();
               showPostCreation();
-             showAlert("You have logged in successfully!", "success");
+               // Refresh posts after login
+                currentPage = 1;
+                lastPage = 1;
+                isLoading = false;
+
+                document.getElementById("posts").innerHTML = "";
+                getPosts();
+
+                showAlert("You have logged in successfully!", "success");
              
             })
         .catch(error => {

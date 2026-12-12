@@ -331,9 +331,7 @@ function confirmDelete() {
 
         const modalElement = document.getElementById("deletePostModal");
         bootstrap.Modal.getInstance(modalElement).hide();
-
         deletedPostId = null;
-
         // Clear current post
         document.getElementById("postDetails").innerHTML = "";
 

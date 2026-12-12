@@ -15,6 +15,8 @@ function getPosts() {
             const posts = response.data.data;
             currentPage = response.data.meta.current_page + 1;
             lastPage = response.data.meta.last_page;
+            const token = localStorage.getItem("token");
+           const currentUser = JSON.parse(localStorage.getItem("user"));
 
             let content = "";
 
