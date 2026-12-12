@@ -1,6 +1,8 @@
 
 const baseUrl = "https://tarmeezacademy.com/api/v1";
 const user = JSON.parse(localStorage.getItem("user"));
+const token = localStorage.getItem("token");
+const currentUser = JSON.parse(localStorage.getItem("user"));
 
 
 function showAlert(message , type){
