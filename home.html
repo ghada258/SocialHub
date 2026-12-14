@@ -1,18 +1,16 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
     <link
       rel="stylesheet"
-      href="../node_modules/bootstrap/dist/css/bootstrap.min.css"
+      href="./node_modules/bootstrap/dist/css/bootstrap.min.css"
     />
-</head>
-<body class="d-flex justify-content-center mb-4" style="background-color: #e0e9f8">
-
-
-      <!--  login modal -->
+  </head>
+  <body class="d-flex justify-content-center" style="background-color: #e0e9f8">
+    <!--  login modal -->
     <div
       class="modal fade"
       id="login_Modal"
@@ -156,12 +154,13 @@
       </div>
     </div>
 
-    <div class="col-7 d-flex flex-column justify-content-center gap-3 ">
+
+    <div class="col-7 d-flex flex-column justify-content-center gap-3 align-items-center">
       <!-- navbar content -->
       <div class="container pt-2">
         <nav class="navbar navbar-expand-lg bg-body-tertiary rounded shadow">
           <div class="container-fluid">
-            <img src="../images/logo.svg" width="130" height="50" />
+            <img src="./images/logo.svg" width="130" height="50" />
             <button
               class="navbar-toggler"
               type="button"
@@ -194,9 +193,11 @@
               </ul>
 
               <div id="userData" class="d-flex align-items-center gap-2 me-3">
+               
               </div>
 
               <div class="d-flex justify-end gap-2" id="account_login">
+               
                 <button
                   type="button"
                   data-bs-toggle="modal"
@@ -219,84 +220,36 @@
         </nav>
       </div>
 
-      <div id="notLoggedIn" class="text-center mt-5 d-none">
-    <h3>Welcome to SocialHub!</h3>
-    <p class="text-secondary">Login to view your profile and posts.</p>
-
-    <button class="btn btn-primary"
-        data-bs-toggle="modal"
-        data-bs-target="#login_Modal">
-        Login
-    </button>
-</div>
-
-<div id="profileContent">
-    
-
-      
-
-     <div class=" container mt-3 rounded-2 shadow bg-white" style="cursor: pointer; width: 97%;" >
-
-                     <div class=" d-flex justify-content-between align-items-center gap-2">
-                        <div class="d-flex gap-3 align-items-center">
-                        <img
-                            src=""
-                            id="profileImage"
-                            onerror="this.onerror=null; this.src='https://i.pinimg.com/1200x/87/cb/51/87cb5105534eb59bda373a9bee12b26a.jpg'"
-                            class="rounded-circle p-2"
-                            width="120"
-                            height="120"
-                            alt="Profile image"
-                        />
-
-                            <div class="d-flex flex-column">
-                                <span class="fw-bold fs-5" id="profileName"></span>
-                                <span id="profileUsername" class="small text-secondary">
-                                    
-                                </span>
-                                 <span id="profileEmail" class="small text-secondary pt-2">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-envelope" viewBox="0 0 16 16">
-                                                <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/>
-                                                </svg>
-                                </span>
-
-                            </div>
-                          </div>
-                          
-                          <div class=" d-flex gap-4 p-5">
-                          
-                          <div class="d-flex flex-column justify-content-center align-items-center border-end pe-4">
-                             <span class="fw-bold fs-2 " id="postsCount"></span>
-                                <span class="small text-secondary">
-                                    Posts
-                                </span>
-                          </div>
-                          <div class="d-flex flex-column justify-content-center align-items-center">
-                             <span class="fw-bold fs-2 " id="commentsCount"></span>
-                                <span class="small text-secondary">
-                                    Comments
-                                </span>
-                          </div>
-                          </div>
-
-                        </div>
-                    </div>
-
-
-        <div class="mt-4 text-start" style="width: 97%;">
-            <div class="border-bottom border-primary pb-2 fw-bold fs-4">
-                <span id="postsTitle"></span>
-                <span class="badge text-bg-light" id="userPostsCount"></span>
+      <!-- add new post -->
+      <div class="container d-none "  id="postCreation">
+        <div class="card text-center shadow">
+          <div class="card-body d-flex flex-column ">
+            <div class="input-group mb-1">
+            <input type="text" id="pTitle" class="form-control" placeholder="Add a title for your post..." aria-label="Username" aria-describedby="basic-addon1">                
+          </div>
+           <div class="input-group">
+             <textarea  id="pBody" class="form-control" placeholder="What's on your mind? Write your post here..." aria-label="With textarea"></textarea>
             </div>
+          </div>
+          <div class="card-footer text-body-secondary d-flex justify-content-between">
+          <label  id="addPhotoBtn" for="postImageInput" class="btn btn-outline-secondary d-inline-flex align-items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-image" viewBox="0 0 16 16">
+              <path d="M6.002 5.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0"/>
+              <path d="M2.002 1a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V3a2 2 0 0 0-2-2zm12 1a1 1 0 0 1 1 1v6.5l-3.777-1.947a.5.5 0 0 0-.577.093l-3.71 3.71-2.66-1.772a.5.5 0 0 0-.63.062L1.002 12V3a1 1 0 0 1 1-1z"/>
+            </svg>
+             <span id="photoBtnText">Add Photo</span>
+          </label>
+          <input type="file" id="postImageInput" class="d-none" accept="image/*" />
+
+           <button type="button" class="btn btn-primary" onclick="createPost()">post</button>
+          </div>
         </div>
+      </div>
 
-        
-  
-    <!-- Posts Loader -->
-<div id="postsLoader" class="d-none w-100">
+      <!-- posts content -->
 
-    <div class="card placeholder-glow mb-3 3 w-100">
-
+      <div id="postsLoader" class="d-none w-100">
+    <div class="card placeholder-glow mb-3">
         <div class="card-header">
             <span class="placeholder col-4"></span>
         </div>
@@ -304,19 +257,36 @@
         <div class="card-body">
             <span class="placeholder col-8"></span>
             <span class="placeholder col-12"></span>
-
             <div class="placeholder col-12 mt-3"
                  style="height: 250px;"></div>
         </div>
-
     </div>
+ </div>
 
-</div>
+      <div id="posts" class="container d-flex flex-column gap-4 mt-4"></div>
 
-<!-- User Posts -->
-<div id="UserPosts" class="w-100 d-flex flex-column gap-4 mt-4"></div>
+      <div id="infiniteLoader" class="d-none text-center my-4">
+      <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
+      </div>
+  </div>
 
- <!-- edit post -->
+      <!-- alert -->
+      <div
+        id="Alert"
+        class="alert position-fixed bottom-0 end-0 m-3 d-none alert-dismissible fade show"
+        role="alert"
+      >
+        <span id="alertText"></span>
+        <button
+          type="button"
+          class="btn-close"
+          data-bs-dismiss="alert"
+          aria-label="Close"
+        ></button>
+      </div>
+
+   <!-- edit post -->
   <div class="modal fade" id="editPostModal" tabindex="-1">
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -357,6 +327,7 @@
     </div>
 </div>
 
+
 <!-- delete post -->
 
 <div class="modal fade" id="deletePostModal" tabindex="-1" aria-hidden="true">
@@ -382,37 +353,17 @@
                 </button>
             </div>
 
-        </div>
-    </div>
-</div>
+             </div>
+           </div>
+       </div>
 
-
-    </div>
     </div>
 
-     <!-- alert -->
-      <div
-        id="Alert"
-        class="alert position-fixed bottom-0 end-0 m-3 d-none alert-dismissible fade show"
-        role="alert"
-      >
-        <span id="alertText"></span>
-        <button
-          type="button"
-          class="btn-close"
-          data-bs-dismiss="alert"
-          aria-label="Close"
-        ></button>
-      </div>
-    
-
-
-
-         <!-- main content -->
-    <script src="../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- main content -->
+    <script src="./node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-    <script src="../js/logic.js"></script>
-    <script src="../js/auth.js"></script>
-    <script src="../js/profileLogic.js"></script>
-</body>
+    <script src="./js/logic.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/posts.js"></script>
+  </body>
 </html>
