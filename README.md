@@ -3,6 +3,13 @@
 
 SocialHub is a simple and interactive social media web application that allows users to connect, share posts, and interact with other users.
 
+🌐 Live Demo
+
+
+## 🌐 Live Demo
+
+[View Live Demo](https://socialhubapp.ghadaelsayed20.workers.dev/)
+
 ## 🚀 Features
 
 - **User Authentication:** Register, log in, and log out.
