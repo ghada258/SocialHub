@@ -114,7 +114,7 @@ function getPosts() {
             console.error("Error fetching data:", error);
         }).finally(() => {
             isLoading = false;
-            document.getElementById("infiniteLoader").classList.add("d-none");
+         document.getElementById("infiniteLoader").classList.add("d-none");
             document.getElementById("postsLoader").classList.add("d-none");
 
         });
