@@ -54,6 +54,7 @@ function PostHubLogin(){
             console.log(response.data);
            localStorage.setItem("token",response.data.token);
            localStorage.setItem("user",JSON.stringify(response.data.user));
+               window.location.reload();
               const modalElement = document.getElementById("login_Modal");
               const modal = bootstrap.Modal.getInstance(modalElement);
                            

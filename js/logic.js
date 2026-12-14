@@ -5,6 +5,8 @@ const token = localStorage.getItem("token");
 const currentUser = JSON.parse(localStorage.getItem("user"));
 
 
+
+
 function showAlert(message , type){
     const alert = document.getElementById("Alert");
     const alertText = document.getElementById("alertText");
@@ -20,6 +22,7 @@ function showAlert(message , type){
     );
     alert.classList.add(`alert-${type}`);
 }
+
 
 
 

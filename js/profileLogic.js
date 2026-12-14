@@ -1,5 +1,14 @@
 
 
+if (!token || !currentUser) {
+    document.getElementById("notLoggedIn").classList.remove("d-none");
+    document.getElementById("profileContent").classList.add("d-none");
+} else {
+    document.getElementById("profileContent").classList.remove("d-none");
+    getUserInfo(currentUser.id);
+    getUserPosts(currentUser.id);
+}
+
 function getUserInfo(userId){
     axios.get(`${baseUrl}/users/${userId}`)
         .then(response => {
@@ -33,6 +42,7 @@ function getUserInfo(userId){
 }
 
 function getUserPosts(userId){
+    document.getElementById("postsLoader").classList.remove("d-none");
 
     axios.get(`${baseUrl}/users/${userId}/posts`)
         .then(response => {
@@ -129,9 +139,166 @@ function getUserPosts(userId){
         })
         .catch(error => {
             console.error("Error fetching data:", error);
-        })
+        }).finally(() => {
+            document.getElementById("postsLoader").classList.add("d-none");
+
+        });
 }
 
 
-getUserInfo(currentUser.id);
-getUserPosts(currentUser.id)
+const editImageInput = document.getElementById("editImageInput");
+
+editImageInput.addEventListener("change", () => {
+    changePhotoButton("editImageInput", "editAddPhotoBtn", "editPhotoBtnText");
+});
+
+// Change Photo Button Style
+function changePhotoButton(inputId, buttonId, textId) {
+
+    const imageInput = document.getElementById(inputId);
+    const addPhotoBtn = document.getElementById(buttonId);
+    const photoBtnText = document.getElementById(textId);
+
+    if (imageInput.files.length > 0) {
+
+        addPhotoBtn.classList.remove("btn-outline-secondary");
+        addPhotoBtn.classList.add("btn-success");
+
+        photoBtnText.textContent = "Photo Added ✓";
+
+    } else {
+
+        addPhotoBtn.classList.remove("btn-success");
+        addPhotoBtn.classList.add("btn-outline-secondary");
+
+        photoBtnText.textContent = "Add Photo";
+    }
+}
+
+function editPost(postId) {
+    
+
+    editedPostId = postId;
+
+    axios.get(`${baseUrl}/posts/${postId}`)
+        .then(response => {
+
+            const post = response.data.data;
+
+            document.getElementById("editTitle").value = post.title || "";
+            document.getElementById("editBody").value = post.body || "";
+
+            const editModal = new bootstrap.Modal(
+                document.getElementById("editPostModal")
+            );
+
+            editModal.show();
+
+        })
+        .catch(error => {
+            console.log(error);
+            showAlert("Error loading post data", "danger");
+        });
+}
+
+
+function updatePost() {
+
+    const pTitle = document.getElementById("editTitle").value;
+    const pBody = document.getElementById("editBody").value;
+    const imageInput = document.getElementById("editImageInput");
+
+    if (!pBody.trim()) {
+        showAlert("The post body is required!", "danger");
+        return;
+    }
+
+    const formData = new FormData();
+
+    formData.append("title", pTitle);
+    formData.append("body", pBody);
+    formData.append("_method", "put");
+
+    if (imageInput.files.length > 0) {
+        formData.append("image", imageInput.files[0]);
+    }
+
+    axios.post(`${baseUrl}/posts/${editedPostId}`, formData, {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/json"
+        }
+    })
+    .then(response => {
+
+        showAlert("Post updated successfully!", "success");
+
+        const modalElement = document.getElementById("editPostModal");
+         document.activeElement.blur();
+        bootstrap.Modal.getInstance(modalElement).hide();
+        editedPostId = null;
+    
+        document.getElementById("UserPosts").innerHTML = "";
+
+        getUserPosts(currentUser.id);
+
+    })
+    .catch(error => {
+
+        console.log(error);
+
+        showAlert(
+            error.response?.data?.message || error.message,
+            "danger"
+        );
+
+    });
+}
+
+function deletePost(postId) {
+
+    deletedPostId = postId;
+
+    const deleteModal = new bootstrap.Modal(
+        document.getElementById("deletePostModal")
+    );
+
+    deleteModal.show();
+}
+
+function confirmDelete() {
+
+    axios.delete(`${baseUrl}/posts/${deletedPostId}`, {
+        headers: {
+            "Authorization": `Bearer ${token}`,
+            "Accept": "application/json"
+        }
+    })
+    .then(response => {
+
+        showAlert("Post deleted successfully!", "success");
+
+        const modalElement = document.getElementById("deletePostModal");
+
+        bootstrap.Modal.getInstance(modalElement).hide();
+
+        deletedPostId = null;
+
+        // Clear user posts
+        document.getElementById("UserPosts").innerHTML = "";
+
+        getUserInfo(currentUser.id);
+        getUserPosts(currentUser.id);
+
+    })
+    .catch(error => {
+
+        console.log(error);
+
+        showAlert(
+            error.response?.data?.message || "Failed to delete post",
+            "danger"
+        );
+
+    });
+}

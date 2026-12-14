@@ -10,6 +10,8 @@ function getPosts() {
       
         isLoading = true;
 
+    document.getElementById("postsLoader").classList.remove("d-none");
+    document.getElementById("infiniteLoader").classList.remove("d-none");
     axios.get(`${baseUrl}/posts?page=${currentPage}`)
         .then(response => {
             const posts = response.data.data;
@@ -112,6 +114,9 @@ function getPosts() {
             console.error("Error fetching data:", error);
         }).finally(() => {
             isLoading = false;
+            document.getElementById("infiniteLoader").classList.add("d-none");
+            document.getElementById("postsLoader").classList.add("d-none");
+
         });
 }
 

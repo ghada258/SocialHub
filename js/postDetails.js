@@ -4,6 +4,7 @@ const postId = urlParams.get("id");
 let editedPostId = null;
 
 function getPostDetails() {
+        document.getElementById("postsLoader").classList.remove("d-none");
 
     axios.get(`${baseUrl}/posts/${postId}`)
         .then(response => {
@@ -151,10 +152,13 @@ function getPostDetails() {
         })
         .catch(error => {
             console.error("Error fetching data:", error);
-        })
+        }).finally(() => {
+            document.getElementById("postsLoader").classList.add("d-none");
+
+        });
 }
 
-getPostDetails()
+getPostDetails();
 
 
 
